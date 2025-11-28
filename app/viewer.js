@@ -27,47 +27,6 @@ export default function Viewer({ rooms = [], initialRoomId, otherRooms = [] }) {
     const panoContainerRef = useRef(null);
     const panoInstanceRef = useRef(null);
 
-    const [preloading, setPreloading] = useState(true);
-
-    // PRELOAD SEMUA GAMBAR SAAT AWAL MOUNT
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
-        if (!rooms || rooms.length === 0) {
-            setPreloading(false);
-            return;
-        }
-
-        const urls = new Set();
-
-        rooms.forEach((room) => {
-            room.gallery.forEach((item) => {
-                if (item.type === 'panorama' && item.src) {
-                    urls.add(item.src);
-                }
-            });
-        });
-
-        if (urls.size === 0) {
-            setPreloading(false);
-            return;
-        }
-
-        let loaded = 0;
-        const total = urls.size;
-
-        urls.forEach((src) => {
-            const img = new window.Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = img.onerror = () => {
-                loaded += 1;
-                if (loaded === total) {
-                    setPreloading(false);
-                }
-            };
-            img.src = src;
-        });
-    }, [rooms]);
-
     // ganti foto utama kalau ruangan berubah
     useEffect(() => {
         if (!currentRoom) return;
@@ -105,6 +64,8 @@ export default function Viewer({ rooms = [], initialRoomId, otherRooms = [] }) {
         if (typeof window === 'undefined') return;
 
         const img = new window.Image();
+
+        // 🔴 PENTING untuk gambar dari Supabase / domain lain
         img.crossOrigin = 'anonymous';
 
         img.src = item.src;
@@ -156,20 +117,6 @@ export default function Viewer({ rooms = [], initialRoomId, otherRooms = [] }) {
             }
         });
     }, [currentRoomId, rooms]);
-
-    // kalau masih preload → belum render viewer
-    if (preloading) {
-        return (
-            <div className="pt-20 flex items-center justify-center">
-                <div className="text-center space-y-2">
-                    <p className="text-sm text-gray-700">
-                        Mengunduh semua foto 360&deg;...
-                    </p>
-                    <p className="text-xs text-gray-400">Mohon tunggu sebentar</p>
-                </div>
-            </div>
-        );
-    }
 
     if (!hasRooms || !currentRoom || !selected) {
         return (
@@ -229,10 +176,12 @@ export default function Viewer({ rooms = [], initialRoomId, otherRooms = [] }) {
                     </div>
                 </div>
 
-                {/* BAR PILIH RUANGAN */}
+                {/* BAR PILIH RUANGAN (masih di halaman ini, kalau rooms > 1) */}
                 {rooms.length > 1 && (
                     <div className="space-y-1">
-                        <p className="text-xs text-black">Pilih ruangan di Gedung:</p>
+                        <p className="text-xs text-black">
+                            Pilih ruangan di Gedung:
+                        </p>
                         <div className="overflow-x-auto pb-1">
                             <div className="flex gap-2">
                                 {rooms.map((room) => (
@@ -240,8 +189,8 @@ export default function Viewer({ rooms = [], initialRoomId, otherRooms = [] }) {
                                         key={room.id}
                                         onClick={() => setCurrentRoomId(room.id)}
                                         className={`px-3 py-1 rounded-full text-xs sm:text-sm font-medium border whitespace-nowrap transition ${room.id === currentRoomId
-                                                ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
-                                                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                                            ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
                                             }`}
                                     >
                                         {room.label || room.name}
