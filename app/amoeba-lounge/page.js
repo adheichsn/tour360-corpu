@@ -9,7 +9,7 @@ const amoebaLoungeRooms = [
             {
                 id: 'lobby-1',
                 type: 'panorama',
-                src: '/amoeba-lounge/Gedung R - Amoeba Lounge - Lobby - 1.jpg',
+                src: 'https://febaplfnqfvpnphdlntp.supabase.co/storage/v1/object/public/poto360/amoeba-lounge/Gedung%20R%20-%20Amoeba%20Lounge%20-%20Lobby%20-%201.jpg',
                 alt: 'Amoeba Lounge Lobby 360 #1',
             },
         ],
@@ -22,25 +22,25 @@ const amoebaLoungeRooms = [
             {
                 id: 'amoeba-1',
                 type: 'panorama',
-                src: '/amoeba-lounge/Gedung R - Amoeba Lounge - 1.jpg',
+                src: 'https://febaplfnqfvpnphdlntp.supabase.co/storage/v1/object/public/poto360/amoeba-lounge/Gedung%20R%20-%20Amoeba%20Lounge%20-%201.jpg',
                 alt: 'Amoeba Lounge 360 #1',
             },
             {
                 id: 'amoeba-2',
                 type: 'panorama',
-                src: '/amoeba-lounge/Gedung R - Amoeba Lounge - 2.jpg',
+                src: 'https://febaplfnqfvpnphdlntp.supabase.co/storage/v1/object/public/poto360/amoeba-lounge/Gedung%20R%20-%20Amoeba%20Lounge%20-%202.jpg',
                 alt: 'Amoeba Lounge 360 #2',
             },
             {
                 id: 'amoeba-3',
                 type: 'panorama',
-                src: '/amoeba-lounge/Gedung R - Amoeba Lounge - 3.jpg',
+                src: 'https://febaplfnqfvpnphdlntp.supabase.co/storage/v1/object/public/poto360/amoeba-lounge/Gedung%20R%20-%20Amoeba%20Lounge%20-%203.jpg',
                 alt: 'Amoeba Lounge 360 #3',
             },
             {
                 id: 'amoeba-4',
                 type: 'panorama',
-                src: '/amoeba-lounge/Gedung R - Amoeba Lounge - 4.jpg',
+                src: 'https://febaplfnqfvpnphdlntp.supabase.co/storage/v1/object/public/poto360/amoeba-lounge/Gedung%20R%20-%20Amoeba%20Lounge%20-%203.jpg',
                 alt: 'Amoeba Lounge 360 #4',
             },
         ],
